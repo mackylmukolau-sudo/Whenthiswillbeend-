@@ -1,0 +1,78 @@
+@model IEnumerable<Movie>
+@{
+    ViewData["Title"] = "Топ-10 фільмів";
+}
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Особистий рейтинг</div>
+    <h1 class="hero-title">10 фільмів,<br><em>що змінили мене</em></h1>
+    <p class="hero-sub">Дані зберігаються у SQL Server і читаються через Entity Framework Core</p>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">@Model.Count()</span>
+        <span class="stat-label">фільмів</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num">@Model.Min(m => m.Year)</span>
+        <span class="stat-label">найстарший</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num">@Model.Average(m => m.Rating).ToString("F1")</span>
+        <span class="stat-label">сер. рейтинг</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll-hint">↓ прокрутіть</div>
+</section>
+
+<!-- ===== GRID ===== -->
+<section class="movies-section">
+  <div class="movies-grid">
+    @foreach (var movie in Model)
+    {
+      <article class="movie-card" style="--delay: @((movie.Rank - 1) * 0.06)s">
+
+        <!-- Rank badge -->
+        <div class="card-rank">@movie.Rank.ToString("D2")</div>
+
+        <!-- Poster -->
+        <div class="card-poster">
+          @if (!string.IsNullOrEmpty(movie.PosterPath))
+          {
+            <img src="@movie.PosterPath"
+                 alt="Постер: @movie.Title"
+                 onerror="this.onerror=null;this.src='/images/posters/placeholder.svg';"
+                 loading="lazy" />
+          }
+          else
+          {
+            <div class="poster-placeholder">◈</div>
+          }
+          <!-- Rating overlay -->
+          <div class="poster-rating">
+            <span class="star">★</span>
+            <span class="rating-val">@movie.Rating.ToString("F1")</span>
+          </div>
+          <!-- Genre tag -->
+          <div class="poster-genre">@movie.Genre</div>
+        </div>
+
+        <!-- Info -->
+        <div class="card-body">
+          <h2 class="card-title">@movie.Title</h2>
+          <div class="card-meta">
+            <span class="meta-director">@movie.Director</span>
+            <span class="meta-sep">·</span>
+            <span class="meta-year">@movie.Year</span>
+          </div>
+          <p class="card-desc">@movie.Description</p>
+        </div>
+
+      </article>
+    }
+  </div>
+</section>

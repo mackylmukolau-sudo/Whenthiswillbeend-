@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>@ViewData["Title"] — TopMovies</title>
+  <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<div class="grain"></div>
+
+<header class="site-header">
+  <a class="brand" href="/">
+    <span class="brand-icon">◈</span>
+    <span class="brand-text">TOP<em>MOVIES</em></span>
+  </a>
+  <nav class="site-nav">
+    <a href="/" class="nav-link">Топ-10</a>
+    <span class="nav-dot">·</span>
+    <span class="nav-label">SQL Server · EF Core · ASP.NET MVC</span>
+  </nav>
+</header>
+
+<main>
+  @RenderBody()
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="footer-brand">◈ TopMovies</span>
+    <span class="footer-tech">ASP.NET Core 8 MVC &middot; Entity Framework Core &middot; SQL Server</span>
+    <span class="footer-copy">&copy; @DateTime.Now.Year</span>
+  </div>
+</footer>
+
+<script src="~/js/site.js" asp-append-version="true"></script>
+</body>
+</html>
