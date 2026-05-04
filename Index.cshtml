@@ -70,9 +70,42 @@
             <span class="meta-year">@movie.Year</span>
           </div>
           <p class="card-desc">@movie.Description</p>
+
+          @if (!string.IsNullOrEmpty(movie.TrailerUrl))
+          {
+            <button class="trailer-btn"
+                    data-trailer="@movie.TrailerUrl"
+                    data-title="@movie.Title"
+                    aria-label="Дивитись трейлер: @movie.Title">
+              <span class="trailer-btn-icon">▶</span>
+              <span>Трейлер</span>
+            </button>
+          }
         </div>
 
       </article>
     }
   </div>
 </section>
+
+<!-- ===== TRAILER MODAL ===== -->
+<div class="trailer-modal" id="trailerModal" role="dialog" aria-modal="true" aria-label="Трейлер" hidden>
+  <div class="trailer-modal-backdrop"></div>
+  <div class="trailer-modal-box">
+    <div class="trailer-modal-header">
+      <span class="trailer-modal-title" id="trailerModalTitle"></span>
+      <button class="trailer-modal-close" id="trailerModalClose" aria-label="Закрити">✕</button>
+    </div>
+    <div class="trailer-modal-body">
+      <div class="trailer-embed-wrap">
+        <iframe id="trailerIframe"
+                src=""
+                title="YouTube трейлер"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+                loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+</div>

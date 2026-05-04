@@ -54,4 +54,12 @@ public class Movie
     [Range(0.0, 10.0)]
     [Display(Name = "Рейтинг")]
     public double Rating { get; set; }
+
+    /// <summary>
+    /// YouTube trailer URL (full URL, e.g. https://www.youtube.com/watch?v=XXXXX).
+    /// The view converts it to an embed URL automatically.
+    /// </summary>
+    [MaxLength(500)]
+    [Display(Name = "Трейлер (YouTube)")]
+    public string? TrailerUrl { get; set; }
 }
